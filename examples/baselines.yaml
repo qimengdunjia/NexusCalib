@@ -1,0 +1,71 @@
+# 文件说明：两套公开样例的 RMSE 回归基线。
+# 用途：约束算法、配置和样例资产变化后的三维及像素误差漂移。
+
+VEHICLE_ALPHA:
+  CAM_FRONT:
+    rmse_m: 0.064339
+    tolerance_m: 0.015
+    rmse_px: 2.935974
+    tolerance_px: 1.00
+  CAM_FRONT_LEFT:
+    rmse_m: 0.009270
+    tolerance_m: 0.003
+    rmse_px: 1.009345
+    tolerance_px: 0.75
+  CAM_FRONT_RIGHT:
+    rmse_m: 0.012151
+    tolerance_m: 0.004
+    rmse_px: 2.910679
+    tolerance_px: 1.00
+  CAM_REAR:
+    rmse_m: 0.000003
+    tolerance_m: 0.001
+    rmse_px: 0.001669
+    tolerance_px: 0.10
+  CAM_REAR_LEFT:
+    rmse_m: 0.012476
+    tolerance_m: 0.004
+    rmse_px: 1.762725
+    tolerance_px: 1.00
+  CAM_REAR_RIGHT:
+    rmse_m: 0.011084
+    tolerance_m: 0.004
+    rmse_px: 2.070083
+    tolerance_px: 1.00
+
+VEHICLE_BETA:
+  CAM_FRONT_LEFT:
+    rmse_m: 0.009816
+    tolerance_m: 0.004
+    rmse_px: 2.632327
+    tolerance_px: 1.00
+  CAM_FRONT_RIGHT:
+    rmse_m: 0.008403
+    tolerance_m: 0.003
+    rmse_px: 2.361366
+    tolerance_px: 1.00
+  CAM_FRONT_TELE:
+    rmse_m: 0.000612
+    tolerance_m: 0.002
+    rmse_px: 0.071066
+    tolerance_px: 0.50
+  CAM_FRONT_WIDE:
+    rmse_m: 0.045836
+    tolerance_m: 0.010
+    rmse_px: 1.992678
+    tolerance_px: 1.00
+  CAM_REAR:
+    rmse_m: 0.000000
+    tolerance_m: 0.001
+    rmse_px: 0.000135
+    tolerance_px: 0.10
+  CAM_REAR_LEFT:
+    rmse_m: 0.019555
+    tolerance_m: 0.006
+    rmse_px: 42.628409
+    tolerance_px: 6.00
+  CAM_REAR_RIGHT:
+    rmse_m: 0.006278
+    tolerance_m: 0.003
+    rmse_px: 1.501997
+    tolerance_px: 0.75

@@ -1,0 +1,28 @@
+# 文件说明：匿名车型主配置。
+# 用途：定义坐标系、数据路径、并行策略及车型会话。
+calibration_system:
+  version: 1.0
+  unit: mm
+
+board_frame:
+  name: vehicle
+  origin: front_axle_center
+  axis:
+    x: front
+    y: left
+    z: up
+
+data_root: "examples/data"
+output_root: "output"
+
+runtime:
+  timing_mode: true
+  parallel:
+    enabled: true
+    max_threads: 0
+    lidar_observations: true
+    camera_observations: true
+    lidar_camera_pairs: true
+
+vehicle: VEHICLE_BETA
+batch: SESSION_001

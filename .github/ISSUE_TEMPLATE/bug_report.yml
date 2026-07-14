@@ -1,0 +1,30 @@
+# 文件：.github/ISSUE_TEMPLATE/bug_report.yml
+# 功能：收集可复现且不含私有数据的缺陷报告。
+
+name: 缺陷报告
+description: 报告可复现的构建、配置或标定问题
+title: "[缺陷] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传完整采集数据、设备序列号、人员信息或可逆匿名映射。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境与日志
+      description: 请提供系统、编译器、命令及已脱敏日志。
+    validations:
+      required: true

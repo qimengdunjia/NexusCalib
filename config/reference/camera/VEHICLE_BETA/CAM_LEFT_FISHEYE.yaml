@@ -1,0 +1,25 @@
+# 文件说明：VEHICLE_BETA CAM_LEFT_FISHEYE 相机配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+intrinsics:
+  model: fisheye
+  distort_coeffs:
+    k1: 0.013818
+    k2: -0.003953
+    k3: -0.001788
+    k4: 0.000131
+  camera_matrix:
+    fx: 569.237549
+    fy: 569.146484
+    cx: 962.076782
+    cy: 768.334778
+  # rms: 0.34627994582531058
+# max_fps: 30
+# mid_row_time_since_trigger: 0
+# rolling_elapse_time: 0.033
+
+board:
+  # 标定板按 target 分组，保持与 第一套匿名车型 配置一致的运行时 board key 语义。
+  LAYOUT_A:
+    - front_standing_board
+    - front_left_standing_board
+    - front_right_standing_board

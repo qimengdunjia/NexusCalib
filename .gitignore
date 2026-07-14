@@ -1,0 +1,31 @@
+# 文件：.gitignore
+# 功能：排除本机构建、本地传感器数据、运行产物、Agent 配置和临时文件。
+
+/build*/
+/output/
+# 相机图像与 LiDAR 点云只允许保存在本地，不得纳入版本控制。
+/data/
+/examples/data/*
+!/examples/data/README.md
+/ref/
+/slidev/
+/.agents/
+/.codex/
+/.claude/
+/.idea/
+/.vscode/
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# 公开仓库配套文件和文档资产必须纳入版本控制。
+!.github/
+!docs/
+!docs/**
+!.clang-format
+!.editorconfig

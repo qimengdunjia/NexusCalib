@@ -1,0 +1,159 @@
+# 文件说明：VEHICLE_ALPHA LDR_CENTER LiDAR 配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+plane_fit_distance_threshold: 0.02
+
+Distance_filter:
+  LAYOUT_A:
+    front_standing_board:
+      x_min: 7600.0
+      x_max: 8000.0
+      y_min: -1700.0
+      y_max: 400.0
+      z_min: -1400.0
+      z_max: 100.0
+    front_left_standing_board:
+      x_min: 6400.0
+      x_max: 6600.0
+      y_min: 800.0
+      y_max: 1900.0
+      z_min: -1200.0
+      z_max: 300.0
+    front_right_standing_board:
+      x_min: 6000.0
+      x_max: 6400.0
+      y_min: -3000.0
+      y_max: -1800.0
+      z_min: -1200.0
+      z_max: 300.0
+    left_front_standing_board:
+      x_min: 2200.0
+      x_max: 3700.0
+      y_min: 2600.0
+      y_max: 3000.0
+      z_min: -1300.0
+      z_max: -180.0
+    left_rear_standing_board:
+      x_min: -800.0
+      x_max: 700.0
+      y_min: 2900.0
+      y_max: 3100.0
+      z_min: -900.0
+      z_max: -250.0
+    right_front_standing_board:
+      x_min: 1700.0
+      x_max: 3200.0
+      y_min: -3400.0
+      y_max: -3100.0
+      z_min: -1300.0
+      z_max: -180.0
+    right_rear_standing_board:
+      x_min: -1300.0
+      x_max: 100.0
+      y_min: -3100.0
+      y_max: -2900.0
+      z_min: -1000.0
+      z_max: -250.0
+    rear_standing_board:
+      x_min: -5300.0
+      x_max: -5000.0
+      y_min: -600.0
+      y_max: 1500.0
+      z_min: -1300.0
+      z_max: 300.0
+  LAYOUT_B:
+    front_left_standing_board:
+      x_min: 4200.0
+      x_max: 4800.0
+      y_min: 1900.0
+      y_max: 2600.0
+      z_min: -1300.0
+      z_max: 180.0
+    front_right_standing_board:
+      x_min: 3700.0
+      x_max: 4500.0
+      y_min: -3300.0
+      y_max: -2700.0
+      z_min: -1300.0
+      z_max: 200.0
+    left_front_standing_board:
+      x_min: 1400.0
+      x_max: 2200.0
+      y_min: 3300.0
+      y_max: 3500.0
+      z_min: -1200.0
+      z_max: 300.0
+    left_rear_standing_board:
+      x_min: 300.0
+      x_max: 1200.0
+      y_min: 3400.0
+      y_max: 3600.0
+      z_min: -1100.0
+      z_max: 350.0
+    right_front_standing_board:
+      x_min: 800.0
+      x_max: 1700.0
+      y_min: -3700.0
+      y_max: -3500.0
+      z_min: -1200.0
+      z_max: 400.0
+    right_rear_standing_board:
+      x_min: -300.0
+      x_max: 600.0
+      y_min: -3700.0
+      y_max: -3500.0
+      z_min: -1200.0
+      z_max: 400.0
+    rear_left_standing_board:
+      x_min: -4900.0
+      x_max: -3900.0
+      y_min: 2900.0
+      y_max: 3800.0
+      z_min: -1350.0
+      z_max: 1000.0
+    rear_right_standing_board:
+      x_min: -5300.0
+      x_max: -4500.0
+      y_min: -3200.0
+      y_max: -2100.0
+      z_min: -1350.0
+      z_max: 1000.0
+
+visible_hole_ids:
+  LAYOUT_A:
+    front_standing_board: [0, 1, 2, 3, 4]
+    front_left_standing_board: [0, 1, 2]
+    front_right_standing_board: [0, 1, 2]
+    left_front_standing_board: [0, 1, 2, 3, 4, 5]
+    left_rear_standing_board: [0, 1, 2]
+    right_front_standing_board: [0, 1, 2, 3, 4, 5]
+    right_rear_standing_board: [0, 1, 3]
+    rear_standing_board: [0, 1, 2, 3, 4]
+  LAYOUT_B:
+    front_left_standing_board: [0, 1, 2, 3]
+    front_right_standing_board: [0, 1, 2, 3]
+    left_front_standing_board: [0, 1, 2, 3]
+    left_rear_standing_board: [0, 1, 3]
+    right_front_standing_board: [0, 1, 2, 3]
+    right_rear_standing_board: [0, 1, 3]
+    rear_left_standing_board: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    rear_right_standing_board: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+board:
+  LAYOUT_A:
+    - front_standing_board
+    - front_left_standing_board
+    - front_right_standing_board
+    - left_front_standing_board
+    - left_rear_standing_board
+    - right_front_standing_board
+    - right_rear_standing_board
+    - rear_standing_board
+  LAYOUT_B:
+    - front_left_standing_board
+    - front_right_standing_board
+    - left_front_standing_board
+    - left_rear_standing_board
+    - right_front_standing_board
+    - right_rear_standing_board
+    - rear_left_standing_board
+    - rear_right_standing_board

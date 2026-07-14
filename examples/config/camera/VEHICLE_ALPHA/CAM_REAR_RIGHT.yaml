@@ -1,0 +1,29 @@
+# 文件说明：VEHICLE_ALPHA CAM_REAR_RIGHT 相机配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+intrinsics:
+  # 相机模型按 JSON 内参来源统一写为 pinhole。
+  model: pinhole
+  # 畸变参数按 txt 内参 K1/K2/P1/P2/K3/K4/K5/K6 映射。
+  distort_coeffs:
+    k1: 3.5345498020
+    k2: 0.7551349790
+    p1: -0.0001104145
+    p2: 0.0001005872
+    k3: -0.0241751909
+    k4: 3.9692086493
+    k5: 2.1258629038
+    k6: 0.0248278450
+  camera_matrix:
+    fx: 1191.3613956052
+    fy: 1191.4856911431
+    cx: 963.6686418787
+    cy: 542.9294396215
+
+# 板卡可见性先复用同角色模板，后续应按实车板卡摆放复核。
+board:
+  LAYOUT_A:
+    - right_rear_standing_board
+  LAYOUT_B:
+    - right_front_standing_board # 1
+    - right_rear_standing_board
+    - rear_right_standing_board # 1

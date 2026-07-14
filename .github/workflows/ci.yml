@@ -1,0 +1,46 @@
+# 文件：.github/workflows/ci.yml
+# 功能：在 Ubuntu GCC/Clang 环境执行构建、无传感器数据测试、Python 语法和公开内容扫描。
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            cc: gcc
+            cxx: g++
+          - os: ubuntu-24.04
+            cc: clang
+            cxx: clang++
+    runs-on: ${{ matrix.os }}
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+      NEXUS_LOG_COLOR: "0"
+      NEXUS_LOG_TIMESTAMP: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build libeigen3-dev libyaml-cpp-dev libapriltag-dev python3-yaml
+      - name: 配置
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - name: 构建
+        run: cmake --build build --parallel
+      - name: CTest
+        run: ctest --test-dir build --output-on-failure
+      - name: Python 语法检查
+        run: python3 -m compileall -q tools
+      - name: 公开内容扫描
+        run: python3 tools/public_scan.py .

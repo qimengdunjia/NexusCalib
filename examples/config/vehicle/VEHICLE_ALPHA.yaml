@@ -1,0 +1,25 @@
+# 文件说明：VEHICLE_ALPHA 传感器清单。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+sensor:
+  lidar:
+    - LDR_CENTER
+  camera:
+    # 6 路相机名称直接对齐 data/VEHICLE_ALPHA/<batch>/images 下的目录名。
+    - CAM_FRONT
+    - CAM_FRONT_LEFT
+    - CAM_FRONT_RIGHT
+    - CAM_REAR
+    - CAM_REAR_LEFT
+    - CAM_REAR_RIGHT
+
+calibration:
+  branches:
+    # - sensor_to_body
+    - lidar_to_camera
+  # 使用的图片数量
+  use_image_num: 1
+  # 使用的PCD数量
+  use_pcd_num: 10
+  target:
+    - LAYOUT_A
+    - LAYOUT_B

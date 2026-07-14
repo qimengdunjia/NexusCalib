@@ -1,0 +1,9 @@
+# 文件：requirements-tools.txt
+# 功能：声明可选 Python 可视化和公开内容检查工具依赖；C++ 主流程不依赖这些包。
+
+matplotlib>=3.7
+numpy>=1.24
+open3d>=0.18
+opencv-python-headless>=4.8
+Pillow>=10.0
+PyYAML>=6.0

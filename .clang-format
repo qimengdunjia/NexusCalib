@@ -1,0 +1,11 @@
+# 文件：.clang-format
+# 功能：定义 NexusCalib C++17 源码格式化规则。
+
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++17
+IndentWidth: 4
+ColumnLimit: 120
+DerivePointerAlignment: false
+PointerAlignment: Left
+SortIncludes: CaseSensitive

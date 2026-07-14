@@ -1,0 +1,37 @@
+# 文件说明：VEHICLE_BETA 传感器清单。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+sensor:
+  lidar:
+    # 当前 第二套匿名车型/SESSION_001 默认只启用中心激光雷达，其余雷达保留为按需开关注释。
+    - LDR_CENTER
+    # - LDR_FRONT
+    # - LDR_FRONT_BLIND
+    # - LDR_FRONT_LEFT_BLIND
+    # - LDR_FRONT_RIGHT_BLIND
+    # - LDR_REAR_BLIND
+  camera:
+    # 相机名称直接对齐 data/VEHICLE_BETA/<batch>/images 下的目录名。
+    # - CAM_FRONT_FISHEYE
+    - CAM_FRONT_LEFT
+    - CAM_FRONT_RIGHT
+    - CAM_FRONT_TELE
+    - CAM_FRONT_WIDE
+    # - CAM_LEFT_FISHEYE
+    # - CAM_REAR_FISHEYE
+    - CAM_REAR_LEFT
+    - CAM_REAR_RIGHT
+    - CAM_REAR
+    # - CAM_RIGHT_FISHEYE
+
+calibration:
+  branches:
+    # - sensor_to_body
+    - lidar_to_camera
+  # 使用的图片数量
+  use_image_num: 1
+  # 使用的PCD数量
+  use_pcd_num: 3
+  # 车型 target 列表对齐 第一套匿名车型；当前 第二套匿名车型 传感器配置仅启用已有 ROI 依据的 LAYOUT_A 板。
+  target:
+    - LAYOUT_A
+    - LAYOUT_B

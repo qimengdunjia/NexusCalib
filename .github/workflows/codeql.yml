@@ -1,0 +1,34 @@
+# 文件：.github/workflows/codeql.yml
+# 功能：对 NexusCalib C++ 代码执行 GitHub CodeQL 安全分析。
+
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "23 3 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build libeigen3-dev libyaml-cpp-dev libapriltag-dev
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: cpp
+      - name: 构建
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build --parallel
+      - uses: github/codeql-action/analyze@v3

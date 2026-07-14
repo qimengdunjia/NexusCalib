@@ -1,0 +1,149 @@
+# 文件说明：LAYOUT_A 标定板几何配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+targets:
+  - name: right_rear_standing_board
+    type: composite_planar
+    # 标靶布局
+    # hole 396 hole 397
+    # 394 hole 395 hole
+    # hole 392 hole 393
+    # 390 hole 391 hole
+    marker_family: AprilTag
+    board_id: 7
+    role: calibration
+    physical_size:
+      width: 1400.0
+      height: 1400.0
+    markers:
+      type: apriltag
+      family: AprilTag_36h11
+      dictionary: DICT_APRILTAG_36h11
+      marker_size: 240.0
+      tag_num: 8
+      min_detected: 3
+      layout:
+        - id: 390
+          corners_pose:
+            #   1-------4
+            #   |   c   |
+            #   2-------3
+            vehicle_position: [[-1480.150, -2998.490, 470.410],
+                               [-1479.560, -2998.730, 231.350],
+                               [-1719.140, -2998.960, 231.090],
+                               [-1719.820, -2998.720, 470.120]]
+            board_position: [[130.0, 1030.0, 0.0],
+                             [130.0, 1270.0, 0.0],
+                             [370.0, 1270.0, 0.0],
+                             [370.0, 1030.0, 0.0]]
+        - id: 391
+          corners_pose:
+            vehicle_position: [[-2079.740, -2999.060, 470.580],
+                               [-2079.450, -2999.300, 231.330],
+                               [-2318.790, -2999.530, 230.970],
+                               [-2319.650, -2999.290, 469.890]]
+            board_position: [[730.0, 1030.0, 0.0],
+                             [730.0, 1270.0, 0.0],
+                             [970.0, 1270.0, 0.0],
+                             [970.0, 1030.0, 0.0]]
+        - id: 392
+          corners_pose:
+            vehicle_position: [[-1780.160, -2998.480, 770.240],
+                               [-1780.220, -2998.720, 531.170],
+                               [-2019.370, -2998.940, 530.800],
+                               [-2019.080, -2998.700, 770.010]]
+            board_position: [[430.0, 730.0, 0.0],
+                             [430.0, 970.0, 0.0],
+                             [670.0, 970.0, 0.0],
+                             [670.0, 730.0, 0.0]]
+        - id: 393
+          corners_pose:
+            vehicle_position: [[-2379.010, -2999.040, 770.200],
+                               [-2378.920, -2999.280, 531.320],
+                               [-2618.720, -2999.510, 531.040],
+                               [-2618.980, -2999.270, 770.290]]
+            board_position: [[1030.0, 730.0, 0.0],
+                             [1030.0, 970.0, 0.0],
+                             [1270.0, 970.0, 0.0],
+                             [1270.0, 730.0, 0.0]]
+        - id: 394
+          corners_pose:
+            vehicle_position: [[-1480.370, -2998.300, 1069.550],
+                               [-1479.750, -2998.130, 830.110],
+                               [-1718.550, -2998.360, 830.280],
+                               [-1719.380, -2998.120, 1070.680]]
+            board_position: [[130.0, 430.0, 0.0],
+                             [130.0, 670.0, 0.0],
+                             [370.0, 670.0, 0.0],
+                             [370.0, 430.0, 0.0]]
+        - id: 395
+          corners_pose:
+            vehicle_position: [[-2079.290, -2998.460, 1069.550],
+                               [-2079.750, -2998.700, 830.040],
+                               [-2319.190, -2998.930, 830.740],
+                               [-2319.750, -2998.690, 1069.740]]
+            board_position: [[730.0, 430.0, 0.0],
+                             [730.0, 670.0, 0.0],
+                             [970.0, 670.0, 0.0],
+                             [970.0, 430.0, 0.0]]
+        - id: 396
+          corners_pose:
+            vehicle_position: [[-1779.660, -2998.180, 1370.070],
+                               [-1780.380, -2998.120, 1130.280],
+                               [-2020.060, -2998.350, 1129.580],
+                               [-2019.350, -2998.110, 1369.210]]
+            board_position: [[430.0, 130.0, 0.0],
+                             [430.0, 370.0, 0.0],
+                             [670.0, 370.0, 0.0],
+                             [670.0, 130.0, 0.0]]
+        - id: 397
+          corners_pose:
+            vehicle_position: [[-2379.190, -2998.450, 1369.380],
+                               [-2379.380, -2998.680, 1131.290],
+                               [-2618.890, -2998.910, 1129.620],
+                               [-2618.990, -2998.670, 1369.660]]
+            board_position: [[1030.0, 130.0, 0.0],
+                             [1030.0, 370.0, 0.0],
+                             [1270.0, 370.0, 0.0],
+                             [1270.0, 130.0, 0.0]]
+    features:
+      type: circular_hole
+      diameter: 200.0
+      hole_num: 8
+      layout:
+        - id: 0
+          circle_center_pose:
+            vehicle_position: [-1599.870, -2998.230, 1250.030]
+            board_position: [250.0, 250.0, 0.0]
+        - id: 1
+          circle_center_pose:
+            vehicle_position: [-2199.940, -2998.400, 1250.110]
+            board_position: [850.0, 250.0, 0.0]
+        - id: 2
+          circle_center_pose:
+            vehicle_position: [-1899.790, -2998.410, 950.250]
+            board_position: [550.0, 550.0, 0.0]
+        - id: 3
+          circle_center_pose:
+            vehicle_position: [-2499.390, -2998.980, 949.970]
+            board_position: [1150.0, 550.0, 0.0]
+        - id: 4
+          circle_center_pose:
+            vehicle_position: [-1599.710, -2998.430, 650.600]
+            board_position: [250.0, 850.0, 0.0]
+        - id: 5
+          circle_center_pose:
+            vehicle_position: [-2199.530, -2998.990, 650.060]
+            board_position: [850.0, 850.0, 0.0]
+        - id: 6
+          circle_center_pose:
+            vehicle_position: [-1899.440, -2999.010, 350.390]
+            board_position: [550.0, 1150.0, 0.0]
+        - id: 7
+          circle_center_pose:
+            vehicle_position: [-2499.200, -2999.580, 350.010]
+            board_position: [1150.0, 1150.0, 0.0]
+    geometry_constraint:
+      type: rigid_transform
+      max_rms_error: 2.0
+      min_inliers: 4
+      max_outlier_ratio: 0.25

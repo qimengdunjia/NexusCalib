@@ -1,0 +1,36 @@
+# 文件说明：VEHICLE_BETA LDR_FRONT_BLIND LiDAR 配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+# 平面拟合内点距离阈值，单位 m；旧代码曾固定为 dist_thresh=0.02。
+plane_fit_distance_threshold: 0.02
+
+Distance_filter:
+  # 第二套匿名车型 当前已标定的前向补盲 ROI 保留原数值，仅补齐 LAYOUT_A target 分组。
+  LAYOUT_A:
+    front_standing_board:
+      x_min: 3300.0
+      x_max: 4500.0
+      y_min: -1100.0
+      y_max: 1100.0
+      z_min: 2500.0
+      z_max: 4100.0
+    front_left_standing_board:
+      x_min: 2000.0
+      x_max: 3100.0
+      y_min: 1200.0
+      y_max: 2500.0
+      z_min: 2000.0
+      z_max: 3300.0
+    front_right_standing_board:
+      x_min: 2000.0
+      x_max: 3100.0
+      y_min: -2500.0
+      y_max: -1300.0
+      z_min: 2000.0
+      z_max: 3300.0
+
+board:
+  # 启用标定板按 target 分组，与 第一套匿名车型 配置结构保持一致。
+  LAYOUT_A:
+    - front_standing_board
+    - front_left_standing_board
+    - front_right_standing_board

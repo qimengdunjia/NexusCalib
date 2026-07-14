@@ -1,0 +1,164 @@
+# 文件说明：VEHICLE_BETA LDR_CENTER LiDAR 配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+# 平面拟合内点距离阈值，单位 m；旧代码曾固定为 dist_thresh=0.02。
+plane_fit_distance_threshold: 0.015
+
+Distance_filter:
+  # 第二套匿名车型 当前已标定的中心雷达 ROI 保留原数值，仅补齐 LAYOUT_A target 分组。
+  LAYOUT_A:
+    front_standing_board:
+      x_min: 7600.0
+      x_max: 8000.0
+      y_min: -1200.0
+      y_max: 1000.0
+      z_min: -1800.0
+      z_max: 200.0
+    front_left_standing_board:
+      x_min: 6200.0
+      x_max: 6400.0
+      y_min: 1200.0
+      y_max: 2400.0
+      z_min: -1100.0
+      z_max: 500.0
+    front_right_standing_board:
+      x_min: 6200.0
+      x_max: 6400.0
+      y_min: -2500.0
+      y_max: -1400.0
+      z_min: -1100.0
+      z_max: 500.0
+    left_front_standing_board:
+      x_min: 1200.0
+      x_max: 2700.0
+      y_min: 2900.0
+      y_max: 3050.0
+      z_min: -1800.0
+      z_max: -300.0
+    left_rear_standing_board:
+      x_min: -1000.0
+      x_max: 500.0
+      y_min: 2900.0
+      y_max: 3000.0
+      z_min: -1800.0
+      z_max: -300.0
+    right_front_standing_board:
+      x_min: 1100.0
+      x_max: 2600.0
+      y_min: -3100.0
+      y_max: -2900.0
+      z_min: -1800.0
+      z_max: -300.0
+    right_rear_standing_board:
+      x_min: -1000.0
+      x_max: 500.0
+      y_min: -3100.0
+      y_max: -2900.0
+      z_min: -1500.0
+      z_max: -300.0
+    rear_standing_board:
+      x_min: -5300.0
+      x_max: -5100.0
+      y_min: -1000.0
+      y_max: 1100.0
+      z_min: -1700.0
+      z_max: -100.0
+  LAYOUT_B:
+    front_left_standing_board:
+      x_min: 4000.0
+      x_max: 4600.0
+      y_min: 2300.0
+      y_max: 3000.0
+      z_min: -1200.0
+      z_max: 400.0
+    front_right_standing_board:
+      x_min: 3900.0
+      x_max: 4600.0
+      y_min: -3100.0
+      y_max: -2400.0
+      z_min: -1200.0
+      z_max: 400.0
+    left_front_standing_board:
+      x_min: 1100.0
+      x_max: 1900.0
+      y_min: 3400.0
+      y_max: 3500.0
+      z_min: -1200.0
+      z_max: 400.0
+    left_rear_standing_board:
+      x_min: 0.0
+      x_max: 900.0
+      y_min: 3400.0
+      y_max: 3600.0
+      z_min: -1200.0
+      z_max: 400.0
+    right_front_standing_board:
+      x_min: 1000.0
+      x_max: 1900.0
+      y_min: -3650.0
+      y_max: -3450.0
+      z_min: -1200.0
+      z_max: 400.0
+    right_rear_standing_board:
+      x_min: 0.0
+      x_max: 800.0
+      y_min: -3600.0
+      y_max: -3400.0
+      z_min: -1200.0
+      z_max: 400.0
+    rear_left_standing_board:
+      x_min: -5100.0
+      x_max: -4200.0
+      y_min: 2600.0
+      y_max: 3500.0
+      z_min: -1500.0
+      z_max: 900.0
+    rear_right_standing_board:
+      x_min: -5200.0
+      x_max: -4200.0
+      y_min: -3400.0
+      y_max: -2500.0
+      z_min: -1500.0
+      z_max: 800.0
+
+visible_hole_ids:
+  # 可见孔位按 target 分组，与 第一套匿名车型 配置保持一致的运行时 board key 语义。
+  LAYOUT_A:
+    front_standing_board: [0, 1, 2, 3, 4]
+    front_left_standing_board: [0, 1, 2]
+    front_right_standing_board: [0, 1, 2]
+    left_front_standing_board: [0, 1, 2, 3, 4, 5, 6, 7]
+    left_rear_standing_board: [0, 1, 2, 3, 4]
+    right_front_standing_board: [0, 1, 2, 3, 4, 5, 6, 7]
+    right_rear_standing_board: [0, 1, 2, 3, 5]
+    rear_standing_board: [0, 1, 2, 3, 4]
+  LAYOUT_B:
+    front_left_standing_board: [0, 1, 2, 3]
+    front_right_standing_board: [0, 1, 2, 3]
+    left_front_standing_board: [0, 1]
+    left_rear_standing_board: [0, 1]
+    right_front_standing_board: [0, 1]
+    right_rear_standing_board: [0, 1]
+    rear_left_standing_board: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    rear_right_standing_board: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+
+board:
+  # 启用标定板按 target 分组；暂不启用缺少 第二套匿名车型 ROI 依据的 LAYOUT_B 板。
+  LAYOUT_A:
+    - front_standing_board
+    - front_left_standing_board
+    - front_right_standing_board
+    - left_front_standing_board
+    - left_rear_standing_board
+    - right_front_standing_board
+    - right_rear_standing_board
+    - rear_standing_board
+  LAYOUT_B:
+    - front_left_standing_board
+    - front_right_standing_board
+    - left_front_standing_board
+    - left_rear_standing_board
+    - right_front_standing_board
+    - right_rear_standing_board
+    - rear_left_standing_board
+    - rear_right_standing_board

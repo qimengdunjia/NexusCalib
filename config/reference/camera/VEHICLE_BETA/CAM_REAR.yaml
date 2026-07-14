@@ -1,0 +1,27 @@
+# 文件说明：VEHICLE_BETA CAM_REAR 相机配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+intrinsics:
+  model: pinhole
+  distort_coeffs:
+    k1: 8.40575
+    k2: -2.27606
+    p1: -0.000201
+    p2: -0.00021
+    k3: -0.497734
+    k4: 8.83422
+    k5: 0.987167
+    k6: -1.92339
+  camera_matrix:
+    fx: 1789.29
+    fy: 1789.11
+    cx: 960.222
+    cy: 643.278
+  # rms: 0.0239269437
+# max_fps: 30
+# mid_row_time_since_trigger: 0.01
+# rolling_elapse_time: 0.033
+
+board:
+  # 标定板按 target 分组，保持与 第一套匿名车型 配置一致的运行时 board key 语义。
+  LAYOUT_A:
+    - rear_standing_board

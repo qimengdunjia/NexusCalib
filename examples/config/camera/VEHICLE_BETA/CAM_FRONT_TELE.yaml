@@ -1,0 +1,27 @@
+# 文件说明：VEHICLE_BETA CAM_FRONT_TELE 相机配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+intrinsics:
+  model: pinhole
+  distort_coeffs:
+    k1: -0.19951
+    k2: -1.607177
+    p1: -0.000372
+    p2: -7.3e-05
+    k3: 6.963359
+    k4: 0
+    k5: 0
+    k6: 0
+  camera_matrix:
+    fx: 7334.547359
+    fy: 7334.547359
+    cx: 1926.176933
+    cy: 1082.368866
+  # rms: 0.115524
+# max_fps: 30
+# mid_row_time_since_trigger: 0.01
+# rolling_elapse_time: 0.033
+
+board:
+  # 标定板按 target 分组，保持与 第一套匿名车型 配置一致的运行时 board key 语义。
+  LAYOUT_A:
+    - front_standing_board

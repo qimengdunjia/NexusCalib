@@ -1,0 +1,75 @@
+# 文件说明：LAYOUT_A 标定板几何配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+targets:
+- name: front_right_standing_board
+  type: composite_planar
+  # 标靶布局
+  # 363 hole
+  # hole 364
+  # 365 hole
+  marker_family: AprilTag
+  board_id: 3
+  role: calibration
+  physical_size:
+    width: 1000.0
+    height: 1500.0
+  markers:
+    type: apriltag
+    family: AprilTag_36h11
+    dictionary: DICT_APRILTAG_36h11
+    marker_size: 400.0
+    tag_num: 3
+    min_detected: 2
+    layout:
+    - id: 363
+      corners_pose:
+        vehicle_position: [[4500.142, -1450.789, 2199.212],
+                           [4500.084, -1450.736, 1799.333],
+                           [4500.011, -1849.694, 1799.486],
+                           [4500.069, -1850.285, 2198.443]]
+        board_position: [[50.0, 50.0, 0.0],
+                         [50.0, 450.0, 0.0],
+                         [450.0, 450.0, 0.0],
+                         [450.0, 50.0, 0.0]]
+    - id: 364
+      corners_pose:
+        vehicle_position: [[4499.979, -1949.270, 1698.037],
+                           [4499.921, -1948.748, 1299.117],
+                           [4499.848, -2348.167, 1298.472],
+                           [4499.906, -2349.056, 1698.222]]
+        board_position: [[550.0, 550.0, 0.0],
+                         [550.0, 950.0, 0.0],
+                         [950.0, 950.0, 0.0],
+                         [950.0, 550.0, 0.0]]
+    - id: 365
+      corners_pose:
+        vehicle_position: [[4499.998, -1448.791, 1199.160],
+                           [4499.940, -1449.818, 798.557],
+                           [4499.867, -1848.604, 798.383],
+                           [4499.924, -1848.717, 1198.386]]
+        board_position: [[50.0, 1050.0, 0.0],
+                         [50.0, 1450.0, 0.0],
+                         [450.0, 1450.0, 0.0],
+                         [450.0, 1050.0, 0.0]]
+  features:
+    type: circular_hole
+    diameter: 200.0
+    hole_num: 3
+    layout:
+    - id: 0
+      circle_center_pose:
+        vehicle_position: [4499.985, -2150.662, 1998.417]
+        board_position: [750.0, 250.0, 0.0]
+    - id: 1
+      circle_center_pose:
+        vehicle_position: [4500.004, -1650.205, 1498.992]
+        board_position: [250.0, 750.0, 0.0]
+    - id: 2
+      circle_center_pose:
+        vehicle_position: [4499.841, -2150.402, 998.424]
+        board_position: [750.0, 1250.0, 0.0]
+  geometry_constraint:
+    type: rigid_transform
+    max_rms_error: 2.0
+    min_inliers: 4
+    max_outlier_ratio: 0.25

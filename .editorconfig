@@ -1,0 +1,20 @@
+# 文件：.editorconfig
+# 功能：统一源码、脚本和配置文件的基础编辑格式。
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cpp,hpp,py,sh,yaml,yml,md}]
+indent_style = space
+indent_size = 4
+
+[*.{yaml,yml}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab

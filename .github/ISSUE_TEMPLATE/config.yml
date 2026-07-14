@@ -1,0 +1,4 @@
+# 文件：.github/ISSUE_TEMPLATE/config.yml
+# 功能：关闭空白 Issue，避免遗漏复现信息和隐私提醒。
+
+blank_issues_enabled: false

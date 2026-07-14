@@ -1,0 +1,30 @@
+# 文件说明：VEHICLE_ALPHA CAM_FRONT 相机配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+intrinsics:
+  model: pinhole
+  # 畸变参数按 txt 内参 K1/K2/P1/P2/K3/K4/K5/K6 映射。
+  distort_coeffs:
+    k1: 1.1293176826
+    k2: 0.3109433223
+    p1: 0.0001465899
+    p2: -0.0000115597
+    k3: 0.0107876379
+    k4: 1.5241981991
+    k5: 0.6612174509
+    k6: 0.0702129195
+  camera_matrix:
+    fx: 1007.4601108734
+    fy: 1007.4769099651
+    cx: 926.0811759582
+    cy: 615.6730131685
+
+board:
+  LAYOUT_A:
+    - front_standing_board
+    - front_left_standing_board
+    - front_right_standing_board
+    - left_front_standing_board
+    - right_front_standing_board
+  LAYOUT_B:
+    - front_left_standing_board
+    - front_right_standing_board

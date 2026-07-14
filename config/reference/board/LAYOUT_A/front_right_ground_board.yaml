@@ -1,0 +1,28 @@
+# 文件说明：LAYOUT_A 标定板几何配置。
+# 用途：供 NexusCalib 配置加载器读取，数值保持匿名化前的标定语义。
+targets:
+- name: front_right_ground_board
+  type: apriltag_planar
+  marker_family: AprilTag
+  board_id: 15
+  role: calibration
+  physical_size:
+    width: null
+    height: null
+  markers:
+    type: apriltag
+    family: AprilTag_36h10
+    dictionary: DICT_APRILTAG_36h10
+    marker_size: 800.0
+    tag_num: 1
+    min_detected: 1
+    layout:
+    - id: null
+      corners_pose:
+        vehicle_position: []
+        board_position: []
+  geometry_constraint:
+    type: rigid_transform
+    max_rms_error: 2.0
+    min_inliers: 4
+    max_outlier_ratio: 0.25
