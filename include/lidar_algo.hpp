@@ -45,7 +45,7 @@ public:
     const PointCloud& getPlaneCloud() const { return plane_cloud_; }
 
     /**
-     * @brief 按 ROI 和强度阈值过滤输入点云。
+     * @brief 按 ROI 过滤输入点云，仅对携带 intensity 字段的点应用强度阈值。
      * @param input 输入原始点云。
      * @param output 输出过滤后的点云。
      */

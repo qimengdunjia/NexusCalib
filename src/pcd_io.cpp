@@ -285,7 +285,7 @@ bool loadPCD(const std::string& filename, PointCloud& cloud) {
                 if (intensity_field != nullptr) {
                     intensity = std::stof(tokens[intensity_field->token_offset]);
                 }
-                cloud.push_back(Point3D(x, y, z, intensity));
+                cloud.push_back(Point3D(x, y, z, intensity, intensity_field != nullptr));
             } catch (const std::exception&) {
                 // 单行损坏时跳过，避免少量脏数据导致整帧读入失败。
             }
@@ -317,7 +317,7 @@ bool loadPCD(const std::string& filename, PointCloud& cloud) {
                     intensity_field->size));
             }
 
-            cloud.push_back(Point3D(x, y, z, intensity));
+            cloud.push_back(Point3D(x, y, z, intensity, intensity_field != nullptr));
         }
     } else {
         LOG_ERROR() << "file=" << filename

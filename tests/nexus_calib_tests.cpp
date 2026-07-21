@@ -6,6 +6,7 @@
 #include "bmp_io.hpp"
 #include "calibration.hpp"
 #include "file_io.hpp"
+#include "lidar_algo.hpp"
 
 #include <Eigen/Geometry>
 
@@ -96,6 +97,35 @@ void testBmpAndPcdIo(const fs::path& temp_dir) {
     expect(loadPCD(pcd_path.string(), loaded_cloud), "PCD 应可读回");
     expect(loaded_cloud.size() == cloud.size(), "PCD 点数应保持不变");
     expect((loaded_cloud[0] - cloud[0]).norm() < 1e-6f, "PCD 坐标应保持不变");
+    expect(loaded_cloud[0].has_intensity, "带 intensity 字段的 PCD 应保留强度有效性");
+
+    const fs::path xyz_only_path = temp_dir / "xyz_only.pcd";
+    std::ofstream(xyz_only_path, std::ios::trunc)
+        << "# .PCD v0.7 - Point Cloud Data file format\n"
+        << "VERSION 0.7\n"
+        << "FIELDS x y z\n"
+        << "SIZE 4 4 4\n"
+        << "TYPE F F F\n"
+        << "COUNT 1 1 1\n"
+        << "WIDTH 1\n"
+        << "HEIGHT 1\n"
+        << "POINTS 1\n"
+        << "DATA ascii\n"
+        << "0.5 0.5 0.5\n";
+    PointCloud xyz_only_cloud;
+    expect(loadPCD(xyz_only_path.string(), xyz_only_cloud), "无 intensity 字段的 PCD 应可读取");
+    expect(xyz_only_cloud.size() == 1U && !xyz_only_cloud[0].has_intensity,
+           "无 intensity 字段的 PCD 应标记强度不可用");
+
+    Params params;
+    params.lidar.active_roi = ROI{0.0, 1.0, 0.0, 1.0, 0.0, 1.0};
+    LidarDetector detector(params);
+    PointCloud filter_input = xyz_only_cloud;
+    filter_input.emplace_back(0.5f, 0.5f, 0.5f, 1.0f, true);
+    filter_input.emplace_back(0.5f, 0.5f, 0.5f, 2.0f, true);
+    PointCloud filter_output;
+    detector.filterCloud(filter_input, filter_output);
+    expect(filter_output.size() == 2U, "无强度点应保留，有强度点仅保留大于 1 的点");
 }
 
 void testDeterministicFileSelection(const fs::path& temp_dir) {

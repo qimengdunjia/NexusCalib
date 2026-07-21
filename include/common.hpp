@@ -27,18 +27,27 @@
 // -------------------------------------------------------
 /**
  * @brief 项目统一点结构。
- * @details 继承 Eigen::Vector3f，额外携带 intensity，便于保留原有向量运算写法。
+ * @details 继承 Eigen::Vector3f，额外携带 intensity 及其有效性标记，
+ *          便于保留原有向量运算写法并区分“强度为 0”与“原始数据无强度字段”。
  */
 struct Point3D : public Eigen::Vector3f {
-    float intensity = 0.0f;
+    float intensity = 0.0f;       // 点的反射强度；仅在 has_intensity=true 时参与强度过滤。
+    bool has_intensity = false;    // 原始点是否真实携带 intensity 字段。
 
-    Point3D() : Eigen::Vector3f(Eigen::Vector3f::Zero()), intensity(0.0f) {}
-    Point3D(float x, float y, float z, float i = 0.0f) : Eigen::Vector3f(x, y, z), intensity(i) {}
-    Point3D(const Eigen::Vector3f& v, float i = 0.0f) : Eigen::Vector3f(v), intensity(i) {}
+    Point3D() : Eigen::Vector3f(Eigen::Vector3f::Zero()), intensity(0.0f), has_intensity(false) {}
+    Point3D(float x, float y, float z)
+        : Eigen::Vector3f(x, y, z), intensity(0.0f), has_intensity(false) {}
+    Point3D(float x, float y, float z, float i, bool intensity_available = true)
+        : Eigen::Vector3f(x, y, z), intensity(i), has_intensity(intensity_available) {}
+    explicit Point3D(const Eigen::Vector3f& v)
+        : Eigen::Vector3f(v), intensity(0.0f), has_intensity(false) {}
+    Point3D(const Eigen::Vector3f& v, float i, bool intensity_available = true)
+        : Eigen::Vector3f(v), intensity(i), has_intensity(intensity_available) {}
 
     // 允许从 Eigen 表达式构造
     template<typename OtherDerived>
-    Point3D(const Eigen::MatrixBase<OtherDerived>& other) : Eigen::Vector3f(other), intensity(0.0f) {}
+    Point3D(const Eigen::MatrixBase<OtherDerived>& other)
+        : Eigen::Vector3f(other), intensity(0.0f), has_intensity(false) {}
 
     // 允许从 Eigen 表达式赋值
     template<typename OtherDerived>
@@ -49,10 +58,12 @@ struct Point3D : public Eigen::Vector3f {
 
     // 常用数学运算返回 Point3D (可选，如果不定义则返回 Eigen 类型)
     Point3D operator+(const Point3D& other) const {
-        return Point3D(Eigen::Vector3f::operator+(other), intensity + other.intensity);
+        return Point3D(Eigen::Vector3f::operator+(other), intensity + other.intensity,
+                       has_intensity && other.has_intensity);
     }
     Point3D operator-(const Point3D& other) const {
-        return Point3D(Eigen::Vector3f::operator-(other), intensity - other.intensity);
+        return Point3D(Eigen::Vector3f::operator-(other), intensity - other.intensity,
+                       has_intensity && other.has_intensity);
     }
 };
 

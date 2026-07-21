@@ -285,7 +285,9 @@ void LidarDetector::filterCloud(const PointCloud& input, PointCloud& output) {
     output.clear();
     output.reserve(input.size());
     for (const auto& point : input) {
-        if (point.intensity > 1.0f && params_.lidar.active_roi.contains(point)) {
+        // 无 intensity 字段的 PCD 不应被默认值 0 误删；只对真实携带强度的点应用阈值。
+        const bool intensity_passed = !point.has_intensity || point.intensity > 1.0f;
+        if (intensity_passed && params_.lidar.active_roi.contains(point)) {
             output.push_back(point);
         }
     }
